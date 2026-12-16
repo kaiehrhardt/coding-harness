@@ -1,0 +1,24 @@
+{
+  "branches": ["main"],
+  "tagFormat": "${version}",
+  "plugins": [
+    [
+      "@semantic-release/commit-analyzer",
+      {
+        "releaseRules": [{ "type": "chore", "scope": "deps", "release": "patch" }]
+      }
+    ],
+    "@semantic-release/release-notes-generator",
+    [
+      "@semantic-release/exec",
+      {
+        "generateNotesCmd": "sed -nE 's/^FROM .*\\/claude-harness:([0-9]+\\.[0-9]+\\.[0-9]+)@sha256:.*/kagent harness: `\\1`/p' Dockerfile",
+        "successCmd": "echo \"version=${nextRelease.version}\" >> \"$GITHUB_OUTPUT\""
+      }
+    ],
+    [
+      "@semantic-release/github",
+      { "successComment": false, "failComment": false, "releasedLabels": false }
+    ]
+  ]
+}

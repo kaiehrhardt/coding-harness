@@ -5,15 +5,33 @@
   ],
   "ignoreTests": true,
   "automerge": true,
+  "minimumReleaseAge": "3 days",
+  "semanticCommits": "enabled",
   "packageRules": [
     {
       "matchUpdateTypes": ["major"],
       "automerge": false
     },
     {
-      "description": "Build an image for every new kagent release right away, majors included: the tag carries the kagent version, so a deployment picks the image that matches its kagent release",
+      "description": "Release tooling and CI are not in the image: chore(ci) commits make no release",
+      "matchManagers": ["npm", "nvm", "github-actions"],
+      "semanticCommitType": "chore",
+      "semanticCommitScope": "ci"
+    },
+    {
+      "description": "Push every new kagent release straight to main, majors included, as feat(kagent): a minor release. ghcr.io has no release dates, so the 3-day wait cannot apply here and is skipped",
       "matchPackageNames": ["ghcr.io/kagent-dev/kagent/claude-harness"],
-      "automerge": true
+      "automerge": true,
+      "automergeType": "branch",
+      "minimumReleaseAgeBehaviour": "timestamp-optional",
+      "semanticCommitType": "feat",
+      "semanticCommitScope": "kagent"
+    },
+    {
+      "description": "A kagent major makes a major release",
+      "matchPackageNames": ["ghcr.io/kagent-dev/kagent/claude-harness"],
+      "matchUpdateTypes": ["major"],
+      "commitBody": "BREAKING CHANGE: new kagent major release"
     }
   ],
   "customManagers": [
