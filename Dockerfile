@@ -9,7 +9,7 @@ FROM node:26.15.0-alpine@sha256:df75aada7d777a1df91caffb68473c444bd6c9704280d878
 FROM python:3.15.3-alpine@sha256:93eab76ffab2e66f6de1d23462282416ab6f0d99938f18d5f2d2ba4fc3845b23 AS python
 FROM oven/bun:1.4.5-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b AS bun
 
-FROM ghcr.io/kagent-dev/kagent/claude-harness:1.0.1@sha256:111d28bc8552469b028d91ecd2352c9d44811aba07be12b1e6868db7948f904e
+FROM ghcr.io/kagent-dev/kagent/claude-harness:1.0.2@sha256:d1a289d3d376714839933ace309667fb071f1bf1b81a205b8f10caa27da3c260
 LABEL org.opencontainers.image.source="https://github.com/kaiehrhardt/coding-harness" \
       org.opencontainers.image.description="kagent Claude harness with gh and toolchains"
 
