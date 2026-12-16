@@ -11,9 +11,9 @@
       "automerge": false
     },
     {
-      "description": "Must match the running kagent release",
+      "description": "Build an image for every new kagent release right away, majors included: the tag carries the kagent version, so a deployment picks the image that matches its kagent release",
       "matchPackageNames": ["ghcr.io/kagent-dev/kagent/claude-harness"],
-      "automerge": false
+      "automerge": true
     }
   ],
   "customManagers": [
