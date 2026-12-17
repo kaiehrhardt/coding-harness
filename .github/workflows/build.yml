@@ -7,7 +7,7 @@ jobs:
   # semantic-release picks the next version from the commits since the last
   # release, then tags it and creates the GitHub release. No release, no build.
   release:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     permissions:
       contents: write
     outputs:
@@ -29,7 +29,7 @@ jobs:
   build:
     needs: release
     if: needs.release.outputs.version != ''
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     permissions:
       contents: read
       packages: write
