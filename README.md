@@ -1,6 +1,6 @@
 # coding-harness
 
-[kagent](https://kagent.dev)'s Claude harness image plus `gh`, `curl`, `jq`, `make`, Go, Node.js, npm, Bun and Python.
+[kagent](https://kagent.dev)'s Claude harness image plus `gh`, `kubectl`, `curl`, `jq`, `make`, `go`, `node`, `npm`, `bun` and `python`.
 
 ## Image
 
@@ -28,7 +28,7 @@ spec:
 |---|---|
 | `feat(kagent): …` with `BREAKING CHANGE:` (new kagent major) | major |
 | `feat(kagent): …` (new kagent minor or patch), other `feat` | minor |
-| `chore(deps): …` (toolchains, gh, npm), `fix` | patch |
+| `chore(deps): …` (toolchains, gh, kubectl, npm), `fix` | patch |
 | `docs`, `ci`, `chore(ci)` (release tooling, actions) | none |
 
 Renovate (Mend Renovate app) waits 3 days before it proposes a new version, against supply chain attacks. New harness releases are the exception: ghcr.io gives no release dates, so Renovate pushes them, majors included, straight to `main`, and an image for each kagent release is built soon after it comes out.

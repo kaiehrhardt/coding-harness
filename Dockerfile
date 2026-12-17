@@ -1,4 +1,4 @@
-# kagent's Claude harness plus gh, Go, Node.js, npm, Bun and Python. Entrypoint
+# kagent's Claude harness plus gh, kubectl, Go, Node.js, npm, Bun and Python. Entrypoint
 # and workdir come from the harness image, whose version must match the running
 # kagent release.
 #
@@ -11,7 +11,7 @@ FROM oven/bun:1.4.5-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a4203
 
 FROM ghcr.io/kagent-dev/kagent/claude-harness:1.0.2@sha256:d1a289d3d376714839933ace309667fb071f1bf1b81a205b8f10caa27da3c260
 LABEL org.opencontainers.image.source="https://github.com/kaiehrhardt/coding-harness" \
-      org.opencontainers.image.description="kagent Claude harness with gh and toolchains"
+      org.opencontainers.image.description="kagent Claude harness with gh, kubectl and toolchains"
 
 USER root
 
@@ -49,11 +49,21 @@ RUN cd /tmp \
  && install -m 0755 "$name/bin/gh" /usr/local/bin/gh \
  && rm -rf "$name" "$name.tar.gz"
 
+# renovate: datasource=github-releases depName=kubernetes/kubernetes
+ARG KUBECTL_VERSION=v1.37.4
+RUN cd /tmp \
+ && url="https://dl.k8s.io/release/$KUBECTL_VERSION/bin/linux/$TARGETARCH/kubectl" \
+ && curl -fsSLO "$url" \
+ && echo "$(curl -fsSL "$url.sha256")  kubectl" | sha256sum -c - \
+ && install -m 0755 kubectl /usr/local/bin/kubectl \
+ && rm kubectl
+
 USER 65532:65532
 
 # Fail the build if an update breaks a tool, e.g. through a missing library.
 RUN export HOME="$(mktemp -d)" && export TMPDIR="$HOME" \
  && claude --version && git --version && rg --version && gh --version \
+ && kubectl version --client \
  && curl --version && jq --version && make --version \
  && go version && node --version && npm --version && bun --version \
  && python3 -c "import bz2, ctypes, curses, dbm.gnu, decimal, lzma, readline, sqlite3, ssl, uuid, zlib" \
