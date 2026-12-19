@@ -50,7 +50,7 @@ RUN cd /tmp \
  && rm -rf "$name" "$name.tar.gz"
 
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
-ARG KUBECTL_VERSION=v1.37.4
+ARG KUBECTL_VERSION=v1.38.0
 RUN cd /tmp \
  && url="https://dl.k8s.io/release/$KUBECTL_VERSION/bin/linux/$TARGETARCH/kubectl" \
  && curl -fsSLO "$url" \
