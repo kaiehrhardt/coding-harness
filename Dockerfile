@@ -38,7 +38,7 @@ RUN ln -s bun /usr/local/bin/bunx \
  && rm -rf /root/.npm /tmp/node-compile-cache
 
 # renovate: datasource=github-releases depName=cli/cli
-ARG GH_VERSION=v2.107.0
+ARG GH_VERSION=v2.108.0
 ARG TARGETARCH
 RUN cd /tmp \
  && name="gh_${GH_VERSION#v}_linux_$TARGETARCH" \
