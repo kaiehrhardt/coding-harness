@@ -23,7 +23,7 @@
       "matchPackageNames": ["ghcr.io/kagent-dev/kagent/claude-harness"],
       "automerge": true,
       "automergeType": "branch",
-      "minimumReleaseAgeBehaviour": "timestamp-optional",
+      "minimumReleaseAge": null,
       "semanticCommitType": "feat",
       "semanticCommitScope": "kagent"
     },
