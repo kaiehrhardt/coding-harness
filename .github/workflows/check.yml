@@ -1,0 +1,29 @@
+name: check
+# Renovate merges on its own, but only once these jobs pass. Runs on every
+# Renovate branch, without path filters: with no result, nothing is merged.
+on:
+  push:
+    branches: ["renovate/**"]
+permissions:
+  contents: read
+jobs:
+  lockfile:
+    runs-on: ubuntu-26.04-arm
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --no-audit --no-fund
+
+  image:
+    runs-on: ubuntu-26.04-arm
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/arm64
+          push: false
+          provenance: false

@@ -3,7 +3,7 @@
   "extends": [
     "config:recommended"
   ],
-  "ignoreTests": true,
+  "platformAutomerge": false,
   "automerge": true,
   "minimumReleaseAge": "3 days",
   "semanticCommits": "enabled",
