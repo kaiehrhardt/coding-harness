@@ -5,6 +5,7 @@
   ],
   "platformAutomerge": false,
   "automerge": true,
+  "postUpdateOptions": ["npmInstallTwice"],
   "minimumReleaseAge": "3 days",
   "semanticCommits": "enabled",
   "packageRules": [
